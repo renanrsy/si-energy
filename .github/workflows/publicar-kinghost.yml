@@ -1,0 +1,48 @@
+# Publica o site na pasta www da KingHost por FTP a cada push na main.
+# Também pode ser disparado à mão em Actions > Publicar na KingHost > Run workflow.
+#
+# Configuração (Settings > Secrets and variables > Actions):
+#   Secrets:   FTP_SERVER   (host de FTP mostrado no painel da KingHost)
+#              FTP_USERNAME (usuário de FTP)
+#              FTP_PASSWORD (senha de FTP)
+#   Variável opcional: FTP_PROTOCOL = ftp, se a conexão criptografada (ftps) não funcionar.
+
+name: Publicar na KingHost
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-kinghost
+  cancel-in-progress: false
+
+jobs:
+  ftp:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Verificar configuração
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::Dados de FTP ainda não cadastrados em Settings > Secrets and variables > Actions. Nada foi publicado."
+
+      - name: Baixar o código
+        if: env.FTP_SERVER != ''
+        uses: actions/checkout@v6
+
+      - name: Enviar para a pasta www
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ./www/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md

@@ -1,7 +1,8 @@
 # SI-EnerGy - site institucional
 
 Site estático da SI-EnerGy (engenharia elétrica de baixa e média tensão), hospedado na KingHost.
-A publicação é feita pela ferramenta Git Webhook do painel da KingHost: cada push na branch `main` atualiza a pasta `www`.
+A publicação é automática: a cada push na branch `main`, o GitHub Actions envia os arquivos por FTP para a pasta `www`
+(workflow `.github/workflows/publicar-kinghost.yml`).
 
 Não tem build nem dependências: o que está na branch `main` é o que vai ao ar.
 
@@ -15,7 +16,10 @@ Não tem build nem dependências: o que está na branch `main` é o que vai ao a
 
 ## Como atualizar
 
-Edite os arquivos e faça commit na `main`. A KingHost sincroniza a pasta `www` automaticamente.
+Edite os arquivos e faça commit na `main`. O workflow publica em menos de um minuto.
+Para publicar de novo sem alterar nada: Actions > Publicar na KingHost > Run workflow.
+
+Dados de FTP ficam em Settings > Secrets and variables > Actions (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
 
 ## HTTPS
 
@@ -26,4 +30,3 @@ Depois de emitir o certificado Let's Encrypt no painel da KingHost, descomente a
 O formulário não depende de servidor: monta a mensagem e abre o WhatsApp ou o e-mail.
 Os destinos ficam nas constantes `WHATS` e `MAIL`, no fim do `index.html`.
 
-Última publicação: dezembro de 2026.
