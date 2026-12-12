@@ -25,3 +25,5 @@ Depois de emitir o certificado Let's Encrypt no painel da KingHost, descomente a
 
 O formulário não depende de servidor: monta a mensagem e abre o WhatsApp ou o e-mail.
 Os destinos ficam nas constantes `WHATS` e `MAIL`, no fim do `index.html`.
+
+Última publicação: dezembro de 2026.
