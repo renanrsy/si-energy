@@ -39,6 +39,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           server-dir: www/
+          log-level: verbose
           exclude: |
             **/.git*
             **/.git*/**
