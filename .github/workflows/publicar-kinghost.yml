@@ -1,5 +1,5 @@
-# Publica o site na pasta www da KingHost por FTP a cada push na main.
-# Também pode ser disparado à mão em Actions > Publicar na KingHost > Run workflow.
+# Publicação alternativa por FTP (desativada no push: a publicação principal é a integração Git da KingHost).
+# Para usar, dispare à mão em Actions > Publicar na KingHost (FTP) > Run workflow.
 #
 # Configuração (Settings > Secrets and variables > Actions):
 #   Secrets:   FTP_SERVER   (host de FTP mostrado no painel da KingHost)
@@ -7,11 +7,9 @@
 #              FTP_PASSWORD (senha de FTP)
 #   Variável opcional: FTP_PROTOCOL = ftp, se a conexão criptografada (ftps) não funcionar.
 
-name: Publicar na KingHost
+name: Publicar na KingHost (FTP)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -41,7 +39,6 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           server-dir: www/
-          log-level: verbose
           exclude: |
             **/.git*
             **/.git*/**
