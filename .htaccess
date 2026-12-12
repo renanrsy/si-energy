@@ -1,0 +1,25 @@
+# SI-EnerGy - configuração do servidor (Apache, KingHost)
+
+DirectoryIndex index.html
+Options -Indexes
+
+# 1) Forçar HTTPS
+# Descomente as 4 linhas abaixo SOMENTE depois que o certificado SSL estiver ativo no painel.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2) Compressão (deixa o index.html bem mais leve na transferência)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# 3) Cache do navegador para imagens; o HTML é sempre conferido de novo
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
