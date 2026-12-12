@@ -3,6 +3,11 @@
 DirectoryIndex index.html
 Options -Indexes
 
+# Bloqueia acesso público à pasta .git e arquivos internos do repositório
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.github
+RedirectMatch 404 /README\.md$
+
 # 1) Forçar HTTPS
 # Descomente as 4 linhas abaixo SOMENTE depois que o certificado SSL estiver ativo no painel.
 # RewriteEngine On
